@@ -38,10 +38,17 @@ chunks = [
 toEmbedde = []
 for chunk in chunks:
     chunk["embedding_text"] = chunk["id"] + "---" + chunk["title"] + "---" + chunk["description"]
-    toEmbedde.append(chunk)
+    toEmbedde.append(chunk["embedding_text"])
 
 owasp_embedding = model.encode(toEmbedde)
 
-for chunk in chunks:
-    collection.add(ids=chunk["id"], documents=chunk["embedding_text"], embeddings=owasp_embedding)
+for i, chunk in enumerate(chunks):
+    collection.add(ids=chunk["id"], documents=chunk["embedding_text"], embeddings=owasp_embedding[i], metadatas={'title': chunk["title"]})
+
+# Now we'll re-use a question from owasp_chunk_embedding.py
+question = "My website it's duplicated, they modifying my url that provides an accesible API with missing access controls for POST, PUT and DELETE. The worst of all this situaation is they made a elevation of privilege on my system."
+question_embedding = model.encode(question)
+
+result = collection.query(query_embeddings=question_embedding, n_results=2)
+print(result)
 
