@@ -41,7 +41,7 @@ questions = [
     "What's Software Supply Chain Failures?",
     "My website it's duplicated, they modifying my url that provides an accesible API with missing access controls for POST, PUT and DELETE. The worst of all this situaation is they made a elevation of privilege on my system.",
     "Broken Access Control, Security Misconfiguration, Sofware Supply Chain Failures, Cryptographic Failures",
-    "I have no relation with the main topic, I'm a human text generated to text and test during this little experiment"
+    "I have no relation with the main topic, I'm a human text generated to test during this little experiment"
 ]
 
 questions_embedding = model.encode(questions)
