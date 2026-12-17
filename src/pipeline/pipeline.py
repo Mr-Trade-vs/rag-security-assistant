@@ -3,8 +3,9 @@ from data.loader_data import loadData
 def build_chunks(category_dict):
     template = {
         'id': category_dict["id"],
-        'title': category_dict["title"],
-        'url': category_dict["url"]
+        'title': category_dict["title"], 
+        'url': category_dict["url"], 
+        'category_id': category_dict["id"]
     }
 
     description = template.copy()

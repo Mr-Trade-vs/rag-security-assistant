@@ -14,7 +14,7 @@ def add_chunks(chunks_dict):
             metadatas={
                 'title': chunk["title"], 
                 'url': chunk["url"], 
-                'id': chunk["id"]
+                'category_id': chunk["category_id"]
             }
         )
 
